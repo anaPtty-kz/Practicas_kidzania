@@ -1,0 +1,86 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "c:/Pablo/proyectos/Workshop/Kidzania"]
+    },
+    "git": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-git", "--repository", "c:/Pablo/proyectos/Workshop/Kidzania"]
+    },
+    "jira": {
+      "command": "npx",
+      "args": ["-y", "@rui.branco/jira-mcp"]
+    },
+    "confluence": {
+      "command": "npx",
+      "args": ["-y", "@rui.branco/jira-mcp"]
+    }
+  },
+  "serverTemplates": {
+    "jira": {
+      "command": "<JIRA_MCP_SERVER_COMMAND>",
+      "args": ["<JIRA_MCP_SERVER_ARGS>"],
+      "env": {
+        "JIRA_BASE_URL": "${JIRA_BASE_URL}",
+        "JIRA_USER_EMAIL": "${JIRA_USER_EMAIL}",
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}",
+        "JIRA_PROJECT_KEY": "${JIRA_PROJECT_KEY}"
+      }
+    },
+    "confluence": {
+      "command": "<CONFLUENCE_MCP_SERVER_COMMAND>",
+      "args": ["<CONFLUENCE_MCP_SERVER_ARGS>"],
+      "env": {
+        "CONFLUENCE_BASE_URL": "${CONFLUENCE_BASE_URL}",
+        "CONFLUENCE_USER_EMAIL": "${CONFLUENCE_USER_EMAIL}",
+        "CONFLUENCE_API_TOKEN": "${CONFLUENCE_API_TOKEN}",
+        "CONFLUENCE_SPACE_KEY": "${CONFLUENCE_SPACE_KEY}"
+      }
+    },
+    "github": {
+      "command": "<GITHUB_MCP_SERVER_COMMAND>",
+      "args": ["<GITHUB_MCP_SERVER_ARGS>"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "GITHUB_OWNER": "${GITHUB_OWNER}",
+        "GITHUB_REPO": "${GITHUB_REPO}"
+      }
+    },
+    "sonarqube": {
+      "command": "<SONARQUBE_MCP_SERVER_COMMAND>",
+      "args": ["<SONARQUBE_MCP_SERVER_ARGS>"],
+      "env": {
+        "SONAR_HOST_URL": "${SONAR_HOST_URL}",
+        "SONAR_TOKEN": "${SONAR_TOKEN}",
+        "SONAR_PROJECT_KEY": "${SONAR_PROJECT_KEY}"
+      }
+    },
+    "rest_openapi": {
+      "command": "<OPENAPI_MCP_SERVER_COMMAND>",
+      "args": ["<OPENAPI_MCP_SERVER_ARGS>"],
+      "env": {
+        "OPENAPI_FILE": "c:/Pablo/proyectos/Workshop/Kidzania/Practica/Day2/specs/openapi.yaml",
+        "API_BASE_URL": "${API_BASE_URL}",
+        "API_KEY": "${API_KEY}"
+      }
+    },
+    "kubernetes_docker": {
+      "command": "<K8S_DOCKER_MCP_SERVER_COMMAND>",
+      "args": ["<K8S_DOCKER_MCP_SERVER_ARGS>"],
+      "env": {
+        "KUBECONFIG": "${KUBECONFIG}",
+        "K8S_NAMESPACE": "${K8S_NAMESPACE}",
+        "DOCKER_REGISTRY": "${DOCKER_REGISTRY}"
+      }
+    }
+  },
+  "notes": {
+    "purpose": "Perfil de ejemplo para demo MCP en Dia 2",
+    "security": "Permitir solo rutas/repositorios del workshop",
+    "envFile": "Completa Practica/Day2/mcp/.env.mcp con tus valores reales.",
+    "activation": "Jira y Confluence quedaron activos usando @rui.branco/jira-mcp.",
+    "setupRequired": "Ejecuta: npx @rui.branco/jira-mcp setup (te pedira email, token y base URL de Atlassian).",
+    "confluenceBehavior": "El mismo servidor de Jira expone herramientas confluence_* sin setup adicional en Cloud."
+  }
+}

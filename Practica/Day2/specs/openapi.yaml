@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: Kidzania Day2 API
+  version: 1.0.0
+  description: API de incidentes para workshop de Copilot + SpecKits + MCP.
+servers:
+  - url: https://localhost:7071
+paths:
+  /api/spec/status:
+    get:
+      summary: Estado de artefactos spec-driven
+      responses:
+        '200':
+          description: Estado OK
+  /api/incidents:
+    get:
+      summary: Listar incidentes
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Lista de incidentes
+    post:
+      summary: Crear incidente
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateIncidentRequest'
+      responses:
+        '201':
+          description: Incidente creado
+        '400':
+          description: Payload invalido
+  /api/incidents/{id}/resolve:
+    put:
+      summary: Resolver incidente
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Incidente resuelto
+        '404':
+          description: Incidente no encontrado
+        '409':
+          description: Ya resuelto
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+  schemas:
+    IncidentSeverity:
+      type: string
+      enum: [Low, Medium, High, Critical]
+    CreateIncidentRequest:
+      type: object
+      required: [title, description, severity]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        severity:
+          $ref: '#/components/schemas/IncidentSeverity'

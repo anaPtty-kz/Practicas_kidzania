@@ -1,0 +1,6 @@
+@Kidzania.Day1.Api_HostAddress = http://localhost:5080
+
+GET {{Kidzania.Day1.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
